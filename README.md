@@ -25,16 +25,14 @@ NOTE: Due to the weird networking logic it WILL lag really bad. This will hopefu
 
 ## Known Bugs
 
-- The store will randomly use a ton of resources for an unknown reason
-
 - iPads can sometimes crash the store when theres more than 1 app downloading at a time
 
 - Storefronts are picky and will not fully be completed
+
+- iTunes Store and other services will NOT FUNCTION. This will be fixed in 0.3.0
 
 - Some images just take forever to load as testing has seen
 
 ## CREDITS
 
 Creators of iTunesStoreX - for the original iTunesStoreX tweak, making this possible.
-
-You - for trying out my tweak.

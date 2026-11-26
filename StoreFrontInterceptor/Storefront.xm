@@ -10,8 +10,6 @@ static NSString * const kBagHandledKey = @"StorefrontHandled";
 
 @implementation StoreFrontInterceptor
 
-// these 2 things are the ONLY things that work for some reason its so strange
-
 + (BOOL)canInitWithRequest:(NSURLRequest *)request {
     if ([NSURLProtocol propertyForKey:kBagHandledKey inRequest:request]) {
         return NO;

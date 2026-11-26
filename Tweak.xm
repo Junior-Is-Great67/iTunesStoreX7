@@ -8,7 +8,6 @@ static NSString * const kBagHandledKey = @"BagInterceptorHandled";
 
 @implementation BagURLProtocol
 
-    // tried to rewrite this 3 times and this was the only working one
 + (BOOL)canInitWithRequest:(NSURLRequest *)request {
     if ([NSURLProtocol propertyForKey:kBagHandledKey inRequest:request]) {
         return NO;
@@ -23,6 +22,7 @@ static NSString * const kBagHandledKey = @"BagInterceptorHandled";
     }
     return NO;
 }
+
 // strip out query params
 + (NSURLRequest *)canonicalRequestForRequest:(NSURLRequest *)request {
     NSURLComponents *comps = [NSURLComponents componentsWithURL:request.URL resolvingAgainstBaseURL:NO];
@@ -80,13 +80,9 @@ static void clearDir(NSString *path) {
 %ctor {
     @autoreleasepool {
         NSString *bundleID = [[NSBundle mainBundle] bundleIdentifier];
-        // note: safari was here for testing; will be removed soon
         if ([bundleID isEqualToString:@"com.apple.AppStore"] ||
-            [bundleID isEqualToString:@"com.apple.mobilesafari"]||
             [bundleID isEqualToString:@"com.apple.itunesstored"] ||
             [bundleID isEqualToString:@"com.apple.MobileStore"]) {
-
-            // this might cause issues later on
             NSArray *dirs = @[
                 @"/var/mobile/Library/Caches/com.apple.itunesstored",
                 @"/var/mobile/Library/Caches/com.apple.AppStore",
@@ -98,7 +94,6 @@ static void clearDir(NSString *path) {
             }
             
             [NSURLProtocol registerClass:[BagURLProtocol class]];
-            NSLog(@"[BagInterceptor] Registered NSURLProtocol in %@", bundleID);
         }
     }
 }
